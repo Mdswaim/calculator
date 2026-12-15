@@ -1,3 +1,35 @@
+/* ==========================================================================
+   CASIO fx-991EX CLASSWIZ — Modern Glassmorphic Design System
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Default: Aurora Sapphire Glass */
+  --bg-base: #060b18;
+  --orb-1: rgba(56, 189, 248, 0.34);
+  --orb-2: rgba(139, 92, 246, 0.30);
+  --orb-3: rgba(16, 185, 129, 0.22);
+
+  --glass-bg: rgba(16, 25, 48, 0.54);
+  --glass-bg-elevated: rgba(24, 36, 68, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --lcd-bg: linear-gradient(145deg, rgba(212, 232, 224, 0.94), rgba(188, 214, 206, 0.90));
+  --lcd-text: #0f1c24;
+  --lcd-subtext: #334e58;
+  --lcd-border: rgba(255, 255, 255, 0.45);
+  --lcd-accent: #0284c7;
+
+  --key-fn-bg: rgba(255, 255, 255, 0.08);
+  --key-fn-hover: rgba(255, 255, 255, 0.16);
   --key-num-bg: rgba(255, 255, 255, 0.15);
   --key-num-hover: rgba(255, 255, 255, 0.24);
   --key-op-bg: rgba(56, 189, 248, 0.16);
@@ -158,3 +190,580 @@ html, body {
   gap: 8px;
   flex-wrap: wrap;
 }
+
+.glass-pill, .glass-icon-btn, .theme-btn, .btn-sm {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.glass-pill:hover, .glass-icon-btn:hover, .theme-btn:hover, .btn-sm:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.theme-switcher {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--glass-border);
+  gap: 2px;
+}
+.theme-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+.theme-btn.active {
+  background: rgba(56, 189, 248, 0.28);
+  color: var(--text-primary);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Workspace Grid */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(360px, 470px) minmax(340px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.workspace.panel-hidden {
+  grid-template-columns: minmax(360px, 500px);
+  justify-content: center;
+}
+.workspace.panel-hidden .companion-panel {
+  display: none;
+}
+
+/* ==========================================================================
+   Calculator Chassis
+   ========================================================================== */
+.calc-chassis {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.calc-chassis::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+
+.chassis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+.chassis-brand { display: flex; align-items: baseline; gap: 7px; }
+.casio-wordmark { font-weight: 800; font-size: 15px; letter-spacing: 1.4px; }
+.model-tag { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+.classwiz-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent-color);
+}
+
+.solar-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.solar-cells {
+  width: 92px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1b2130, #0d111a);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+.solar-cells span {
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(135deg, rgba(110, 86, 68, 0.25), transparent);
+}
+.solar-cells span:last-child { border-right: none; }
+.solar-label { font-size: 7px; letter-spacing: 0.9px; color: var(--text-muted); font-weight: 600; }
+
+/* ==========================================================================
+   Glass LCD Screen
+   ========================================================================== */
+.lcd-bezel {
+  padding: 7px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.lcd-screen {
+  background: var(--lcd-bg);
+  color: var(--lcd-text);
+  border-radius: 11px;
+  border: 1px solid var(--lcd-border);
+  min-height: 184px;
+  max-height: 330px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.14);
+}
+
+.lcd-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px 4px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(0, 0, 0, 0.05);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status-badges { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.lcd-badge {
+  padding: 1px 5px;
+  border-radius: 4px;
+  opacity: 0.2;
+  transition: opacity 0.12s ease, background 0.12s ease;
+}
+.lcd-badge.active {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.12);
+}
+[data-theme="obsidian"] .lcd-badge.active {
+  background: rgba(56, 189, 248, 0.22);
+}
+.lcd-badge.badge-shift.active { background: #f59e0b; color: #0f172a; }
+.lcd-badge.badge-alpha.active { background: #f43f5e; color: #fff; }
+.status-mode-tag { color: var(--lcd-accent); font-weight: 700; }
+
+.lcd-viewport {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  overflow: hidden;
+}
+
+.lcd-view {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  padding: 10px 12px;
+  overflow-y: auto;
+}
+.lcd-view.active { display: flex; }
+
+.expr-input-wrap {
+  min-height: 54px;
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 92px;
+}
+
+.expr-input {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 500;
+  outline: none;
+  width: 100%;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.lcd-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  background: var(--lcd-accent);
+  vertical-align: text-bottom;
+  margin: 0 1px;
+  animation: blinkCursor 1s step-end infinite;
+}
+@keyframes blinkCursor {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+.expr-subinfo {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--lcd-subtext);
+  min-height: 16px;
+  margin-top: 2px;
+}
+
+.expr-result-wrap {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px dashed rgba(100, 116, 139, 0.25);
+}
+
+.expr-result-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--lcd-accent);
+  white-space: nowrap;
+}
+
+.expr-result {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 700;
+  text-align: right;
+  overflow-x: auto;
+  max-width: 100%;
+  line-height: 1.3;
+}
+.expr-result.is-error { color: #e11d48; font-size: 17px; }
+
+/* Natural Textbook Display Math Elements */
+.nd-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+  font-size: 0.82em;
+  line-height: 1.1;
+}
+.nd-num {
+  padding: 0 3px 1px;
+  border-bottom: 1.5px solid currentColor;
+  min-width: 10px;
+}
+.nd-den { padding: 1px 3px 0; min-width: 10px; }
+.nd-num:empty::after, .nd-den:empty::after, .nd-sqrt-body:empty::after, .nd-sup:empty::after {
+  content: '□';
+  opacity: 0.45;
+}
+.nd-mixed { display: inline-flex; align-items: center; gap: 2px; }
+.nd-whole { font-weight: 700; }
+.nd-signed { display: inline-flex; align-items: center; }
+
+.nd-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+.nd-sqrt-sign { font-weight: 600; margin-right: 1px; }
+.nd-sqrt-body {
+  border-top: 1.5px solid currentColor;
+  padding: 1px 3px 0;
+}
+.nd-nroot { display: inline-flex; align-items: flex-start; }
+.nd-root-idx { font-size: 0.65em; margin-right: -2px; }
+.nd-sup { font-size: 0.72em; vertical-align: super; }
+.nd-sub { font-size: 0.72em; vertical-align: sub; }
+.nd-calc { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; }
+.nd-calc-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.65em;
+  line-height: 1;
+}
+.nd-calc-sym { font-size: 1.5em; }
+.nd-matrix-wrap { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; }
+.nd-bracket { font-size: 2.1em; font-weight: 300; line-height: 1; }
+.nd-matrix { border-collapse: collapse; }
+.nd-matrix td { padding: 1px 6px; text-align: right; }
+
+/* LCD Overlay Menus (MENU, OPTN, SETUP, CONST, CONV, CALC, SOLVE) */
+.lcd-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--lcd-bg);
+  color: var(--lcd-text);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  overflow-y: auto;
+}
+.lcd-overlay.hidden { display: none; }
+
+.overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.menu-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.menu-tile {
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 7px;
+  padding: 5px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  color: inherit;
+  transition: all 0.12s ease;
+}
+[data-theme="obsidian"] .menu-tile { background: rgba(255, 255, 255, 0.06); }
+.menu-tile:hover, .menu-tile.active {
+  background: var(--lcd-accent);
+  color: #fff;
+  border-color: transparent;
+}
+.menu-tile-icon { font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.menu-tile-name { font-size: 9px; font-weight: 600; text-align: center; }
+
+.optn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.optn-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: inherit;
+  text-align: left;
+}
+[data-theme="obsidian"] .optn-item { background: rgba(255, 255, 255, 0.06); }
+.optn-item:hover { background: var(--lcd-accent); color: #fff; }
+.optn-item code { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.85; }
+
+/* Workspace Views inside LCD */
+.ws-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.22);
+}
+.ws-grid {
+  display: grid;
+  gap: 5px;
+}
+.ws-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ws-input, .ws-select {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+  color: #0f172a;
+}
+.ws-btn {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  background: var(--lcd-accent);
+  color: #fff;
+  cursor: pointer;
+}
+.ws-btn.secondary {
+  background: rgba(100, 116, 139, 0.2);
+  color: inherit;
+}
+.ws-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.ws-table th, .ws-table td {
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  padding: 3px 5px;
+  text-align: center;
+}
+.ws-table th { background: rgba(15, 23, 42, 0.08); font-weight: 700; }
+.ws-table input {
+  width: 100%;
+  min-width: 44px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+  outline: none;
+}
+.ws-result-box {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Control Cluster & D-Pad
+   ========================================================================== */
+.control-cluster {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+}
+.cluster-left, .cluster-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.dpad-wrap {
+  width: 108px;
+  height: 76px;
+  position: relative;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.dpad-btn {
+  position: absolute;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+.dpad-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.dpad-btn:active { transform: scale(0.92); }
+.dpad-up { top: 2px; left: 32px; width: 44px; height: 24px; }
+.dpad-down { bottom: 2px; left: 32px; width: 44px; height: 24px; }
+.dpad-left { top: 20px; left: 4px; width: 30px; height: 36px; }
+.dpad-right { top: 20px; right: 4px; width: 30px; height: 36px; }
+.dpad-center {
+  position: absolute;
+  top: 25px;
+  left: 36px;
+  width: 36px;
+  height: 26px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Tactile Glass Keys
+   ========================================================================== */
+.keypad-fn {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px 6px;
+}
+
+.keypad-main {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px 7px;
+  margin-top: 2px;
+}
+
+.key-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.key-legends {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 12px;
+  padding: 0 2px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+.legend-shift { color: var(--shift-color); opacity: 0.85; transition: all 0.12s ease; }
+.legend-alpha { color: var(--alpha-color); opacity: 0.85; transition: all 0.12s ease; }
+.legend-hex { color: var(--hex-color); font-family: var(--font-mon
