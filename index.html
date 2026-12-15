@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASIO fx-991EX CLASSWIZ — Glass Edition Scientific Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Glassmorphism Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Floating Glass Toolbar -->
+    <header class="glass-topbar">
+      <div class="topbar-brand">
+        <div class="brand-badge">fx-991EX</div>
+        <div class="brand-titles">
+          <span class="brand-name">CASIO <span class="brand-cw">CLASSWIZ</span></span>
+          <span class="brand-sub">Glass Interactive Workstation • All 12 Modes</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="btn-quick-mode" class="glass-pill" title="Open 12-Mode Menu (MENU)">
+          <span class="pill-dot"></span>
+          <span id="top-mode-label">1: Calculate</span>
+        </button>
+
+        <button id="btn-quick-angle" class="glass-pill" title="Cycle Angle Unit (Deg / Rad / Gra)">
+          <span id="top-angle-label">DEG</span>
+        </button>
+
+        <div class="theme-switcher" role="group" aria-label="Glass Theme">
+          <button class="theme-btn active" data-theme="aurora" title="Aurora Sapphire Glass">Aurora</button>
+          <button class="theme-btn" data-theme="obsidian" title="Midnight Obsidian Glass">Obsidian</button>
+          <button class="theme-btn" data-theme="frost" title="Crystal Frost Glass">Frost</button>
+        </div>
+
+        <button id="btn-sound-toggle" class="glass-icon-btn" title="Toggle tactile key click sound" aria-pressed="false">
+          <span id="sound-icon">🔇</span>
+        </button>
+
+        <button id="btn-panel-toggle" class="glass-pill panel-toggle-btn" title="Toggle Companion Panel">
+          Companion
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left: Glass Casio fx-991EX Calculator Unit -->
+      <section class="calc-chassis glass-panel" aria-label="Casio fx-991EX Scientific Calculator">
+        <!-- Chassis Header + Solar Panel -->
+        <div class="chassis-header">
+          <div class="chassis-brand">
+            <span class="casio-wordmark">CASIO</span>
+            <span class="model-tag">fx-991EX</span>
+            <span class="classwiz-tag">CLASSWIZ</span>
+          </div>
+          <div class="solar-unit" title="Two-Way Power Solar Cell">
+            <div class="solar-cells">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="solar-label">TWO WAY POWER</span>
+          </div>
+        </div>
+
+        <!-- Natural Textbook Glass LCD Screen -->
+        <div class="lcd-bezel">
+          <div class="lcd-screen" id="lcd-screen">
+            <!-- LCD Status Bar -->
+            <div class="lcd-status-bar">
+              <div class="status-badges">
+                <span id="ind-shift" class="lcd-badge badge-shift">S</span>
+                <span id="ind-alpha" class="lcd-badge badge-alpha">A</span>
+                <span id="ind-m" class="lcd-badge">M</span>
+                <span id="ind-sto" class="lcd-badge">STO</span>
+                <span id="ind-angle" class="lcd-badge active">D</span>
+                <span id="ind-numfmt" class="lcd-badge">NORM</span>
+                <span id="ind-cmplx" class="lcd-badge">CMPLX</span>
+                <span id="ind-base" class="lcd-badge">DEC</span>
+              </div>
+              <div class="status-mode-tag" id="lcd-mode-tag">COMP</div>
+            </div>
+
+            <!-- LCD Primary Viewport (switches between Expression View, Mode Workspace, and Overlay Menus) -->
+            <div class="lcd-viewport" id="lcd-viewport">
+              <!-- Standard Expression View -->
+              <div id="view-expr" class="lcd-view active">
+                <div class="expr-input-wrap" id="expr-input-wrap">
+                  <div class="expr-input" id="expr-input" tabindex="0" aria-label="Calculator expression input"></div>
+                </div>
+                <div class="expr-subinfo" id="expr-subinfo"></div>
+                <div class="expr-result-wrap">
+                  <div class="expr-result-badge" id="expr-result-badge"></div>
+                  <div class="expr-result" id="expr-result">0</div>
+                </div>
+              </div>
+
+              <!-- Structured Mode Workspace (Matrix, Vector, Stat, Dist, Spreadsheet, Table, Equation, Ineq, Ratio) -->
+              <div id="view-workspace" class="lcd-view"></div>
+
+              <!-- LCD Overlay (MENU 12-grid, OPTN, SETUP, CONST, CONV, CALC, SOLVE, HYP, CLR) -->
+              <div id="view-overlay" class="lcd-overlay hidden" role="dialog" aria-modal="false"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Navigation & Modifier Cluster -->
+        <div class="control-cluster">
+          <div class="cluster-left">
+            <button class="key key-mod key-shift" id="key-shift" data-key="shift">
+              <span class="key-main">SHIFT</span>
+            </button>
+            <button class="key key-mod key-alpha" id="key-alpha" data-key="alpha">
+              <span class="key-main">ALPHA</span>
+            </button>
+          </div>
+
+          <div class="dpad-wrap" role="group" aria-label="Directional Navigation Pad">
+            <button class="dpad-btn dpad-up" data-key="up" title="Up (▲)">▲</button>
+            <button class="dpad-btn dpad-left" data-key="left" title="Left (◄)">◄</button>
+            <div class="dpad-center" title="Natural Display Replay">OK</div>
+            <button class="dpad-btn dpad-right" data-key="right" title="Right (►)">►</button>
+            <button class="dpad-btn dpad-down" data-key="down" title="Down (▼)">▼</button>
+          </div>
+
+          <div class="cluster-right">
+            <button class="key key-mod key-menu" id="key-menu" data-key="menu">
+              <span class="key-legend shift-legend">SETUP</span>
+              <span class="key-main">MENU</span>
+            </button>
+            <button class="key key-mod key-on" id="key-on" data-key="on">
+              <span class="key-main">ON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Function Keypad (6x4) -->
+        <div class="keypad-fn" id="keypad-fn"></div>
+
+        <!-- Main Numeric & Operator Keypad (5x4) -->
+        <div class="keypad-main" id="keypad-main"></div>
+      </section>
+
+      <!-- Right: Glass Companion Workstation Panel -->
+      <aside class="companion-panel glass-panel" id="companion-panel" aria-label="Companion Panel">
+        <div class="companion-tabs" role="tablist">
+          <button class="comp-tab active" data-tab="tape" role="tab" aria-selected="true">History Tape</button>
+          <button class="comp-tab" data-tab="graph" role="tab" aria-selected="false">Graph Plot</button>
+          <button class="comp-tab" data-tab="memory" role="tab" aria-selected="false">Registers</button>
+          <button class="comp-tab" data-tab="library" role="tab" aria-selected="false">CONST / CONV</button>
+        </div>
+
+        <div class="companion-body">
+          <!-- Tab 1: Tape -->
+          <div class="comp-pane active" id="pane-tape">
+            <div class="pane-toolbar">
+              <span class="pane-hint">Click any entry to re-insert</span>
+              <button class="btn-sm" id="btn-clear-history">Clear</button>
+            </div>
+            <div class="history-list" id="history-list">
+              <div class="empty-state">No calculations yet. Try <code>sin(60)</code>, <code>∫(x^2,0,3)</code>, or switch modes with <strong>MENU</strong>.</div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Graph -->
+          <div class="comp-pane" id="pane-graph">
+            <div class="pane-toolbar">
+              <span class="pane-hint">Auto-syncs with Table, Equation, Ineq, Stat, or f(x)</span>
+              <button class="btn-sm" id="btn-plot-current">Plot f(x)</button>
+            </div>
+            <div id="plot-container" class="plot-container"></div>
+          </div>
+
+          <!-- Tab 3: Memory & Registers -->
+          <div class="comp-pane" id="pane-memory">
+            <div class="pane-toolbar">
+              <span class="pane-hint">Click a variable to insert into expression</span>
+              <button class="btn-sm" id="btn-clear-vars">Clear Vars</button>
+            </div>
+            <div id="registers-grid" class="registers-grid"></div>
+          </div>
+
+          <!-- Tab 4: Constants, Conversions & Shortcuts -->
+          <div class="comp-pane" id="pane-library">
+            <div class="lib-search-row">
+              <input type="text" id="lib-search" class="glass-input" placeholder="Search 47 constants & 40 conversions..." />
+              <select id="lib-filter" class="glass-select">
+                <option value="all">All (87)</option>
+                <option value="const">47 Constants</option>
+                <option value="conv">40 Conversions</option>
+                <option value="keys">Keyboard Shortcuts</option>
+              </select>
+            </div>
+            <div id="lib-list" class="lib-list"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Scripts (ordered cleanly so file:// works with zero build step) -->
+  <script src="src/math/rational.js"></script>
+  <script src="src/math/complex.js"></script>
+  <script src="src/math/modes.js"></script>
+  <script src="src/math/parser.js"></script>
+  <script src="src/ui/natural-display.js"></script>
+  <script src="src/ui/keypad.js"></script>
+  <script src="src/ui/plotter.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

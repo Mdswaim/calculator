@@ -1,0 +1,8 @@
+{
+  "name": "casio-fx991ex-glass",
+  "version": "1.0.0",
+  "description": "Modern Glassmorphic Interactive Scientific Calculator covering all Casio fx-991EX ClassWiz functionality",
+  "scripts": {
+    "test": "node tests/run-tests.js"
+  }
+}
