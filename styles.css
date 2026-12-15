@@ -734,36 +734,4 @@ html, body {
 
 /* ==========================================================================
    Tactile Glass Keys
-   ========================================================================== */
-.keypad-fn {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 7px 6px;
-}
-
-.keypad-main {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px 7px;
-  margin-top: 2px;
-}
-
-.key-slot {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.key-legends {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 12px;
-  padding: 0 2px;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1;
-}
-.legend-shift { color: var(--shift-color); opacity: 0.85; transition: all 0.12s ease; }
-.legend-alpha { color: var(--alpha-color); opacity: 0.85; transition: all 0.12s ease; }
-.legend-hex { color: var(--hex-color); font-family: var(--font-mon
+   ========================================
